@@ -10,7 +10,7 @@ export const mockPosts: PostDetail[] = [
     id: "post_welcome",
     type: "DISCUSSION",
     title: "欢迎使用 Cloud Ladder",
-    body: "当前为**纯前端模式**：列表与详情来自本地 mock。后端就绪后，把 `src/lib/data/posts.ts` 中的 `getPosts` / `getPostById` 改为请求你的 API 即可。",
+    body: " ",
     createdAt: t0,
     author: { name: "演示用户", email: "user@example.com" },
     communityTags: ["讨论", "公告"],
@@ -18,7 +18,7 @@ export const mockPosts: PostDetail[] = [
     comments: [
       {
         id: "c1",
-        body: "帖子式讨论：刷新页面即可看到新回复（无需 WebSocket）。",
+        body: " ",
         createdAt: t1,
         author: { name: "管理员", email: "admin@example.com" },
       },
