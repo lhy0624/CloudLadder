@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase/browser";
+import { createBrowserSupabase, isSupabaseConfigured, supabaseEnvMissingMessage } from "@/lib/supabase/browser";
 
 export function RegisterForm() {
   const router = useRouter();
@@ -31,7 +31,7 @@ export function RegisterForm() {
     try {
       if (!isSupabaseConfigured()) {
         setPending(false);
-        setError("未配置 Supabase 环境变量。");
+        setError(supabaseEnvMissingMessage());
         return;
       }
       const supabase = createBrowserSupabase()!;

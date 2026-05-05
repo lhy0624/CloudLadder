@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { safeInternalNext } from "@/lib/safe-next";
-import { createBrowserSupabase, isSupabaseConfigured } from "@/lib/supabase/browser";
+import { createBrowserSupabase, isSupabaseConfigured, supabaseEnvMissingMessage } from "@/lib/supabase/browser";
 
 export function LoginForm() {
   const router = useRouter();
@@ -31,7 +31,7 @@ export function LoginForm() {
     try {
       if (!isSupabaseConfigured()) {
         setPending(false);
-        setError("未配置 Supabase：请在 .env.local 中填写 NEXT_PUBLIC_SUPABASE_URL 与 NEXT_PUBLIC_SUPABASE_ANON_KEY。");
+        setError(supabaseEnvMissingMessage());
         return;
       }
       const supabase = createBrowserSupabase()!;

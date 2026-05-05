@@ -13,6 +13,8 @@
    cp .env.example .env.local
    ```
 
+   **部署到 Vercel 时**：必须在 Vercel 项目 **Settings → Environment Variables** 里同样添加 `NEXT_PUBLIC_SUPABASE_URL` 与 `NEXT_PUBLIC_SUPABASE_ANON_KEY`，并勾选 **Production**（预览域名还要勾选 **Preview**），保存后 **Redeploy**；仅 `.env.local` 不会出现在线上。
+
 3. Supabase Dashboard → **Authentication → URL Configuration**：
    - **Site URL**：`http://localhost:3000`（开发）
    - **Redirect URLs** 增加：`http://localhost:3000/auth/callback`
